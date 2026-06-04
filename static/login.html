@@ -123,6 +123,23 @@
     padding-top: 15vh;
     transition: padding-top 0.2s ease;
   }
+  /* Numpilot-branded login backdrop. A soft brand-blue glow from the top plus
+     a subtle accent wash from the bottom, layered over the deep --bg. Sits
+     above the solid body background but below the login card (z-index:1) and
+     any theme bg-effect canvases (z-index:0 children, painted after ::before).
+     Built from theme tokens so it adapts to whatever theme is active — for the
+     default "numpilot" theme this reads as navy + instrument-blue. The original
+     flat background is preserved in backups/login.html.bak. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(620px 520px at 50% 23%, color-mix(in srgb, var(--brand-color, var(--red)) 48%, transparent), transparent 70%),
+      radial-gradient(150% 95% at 50% 122%, color-mix(in srgb, var(--red) 18%, transparent), transparent 62%);
+  }
   .card {
     background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
     padding: 2rem; width: 360px; max-width: 90vw;
